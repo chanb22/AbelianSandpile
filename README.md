@@ -10,7 +10,9 @@ Simulate an Abelian Sandpile.
 1. Run `make` to compile.
 
 ## Usage
-Run `make run` to run the program.
+Run `make run` to observe that the program works.
+Run `make test` to check that the program produces the same output as the assignment brief shows.
+Run `make benchmark` to perform multiple runs of the program under different arguments.
 
 Run `make clean` when complete if you want to clean up binaries.
 

@@ -8,5 +8,14 @@ main: main.c
 run: main
 	./main -s 128 128
 
+test: main
+	./main -s 513 513
+
+benchmark: main
+	./main -s 32 32
+	./main -s 64 64
+	./main -s 128 128
+	./main -s 256 256
+	./main -s 512 512
 clean:
 	rm -f main *.o
