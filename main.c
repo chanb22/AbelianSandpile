@@ -2,6 +2,56 @@
 #include <stdlib.h>
 
 void save_grid(const char *filename, const int width, const int height, int **grid) {
+
+    // Open file
+    FILE *fp = fopen(filename, "wb");
+    if (!fp) {
+        perror("Failed to open file");
+        exit(1);
+    }
+
+    // Write PPM header (binary P6 format)
+    fprintf(fp, "P6\n%d %d\n255\n", width, height);
+
+    // Build image based on grid data
+    unsigned char *img = malloc(width * height * 3);
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+
+            int idx = (y * width + x) * 3;
+            img[idx + 0] = 0; // Red
+            img[idx + 1] = 0; // Green
+            img[idx + 2] = 0; // Blue
+
+            switch (grid[y][x]) {
+            case 0:
+                // Black
+                break;
+            case 1:
+                img[idx + 2] = 255; // Green
+                break;
+            case 2:
+                img[idx + 1] = 255; // Blue
+                break;
+            case 3:
+                img[idx + 0] = 255; // Red
+                break;
+            default:
+                // White to indicate error
+                img[idx + 0] = 255;
+                img[idx + 1] = 255;
+                img[idx + 2] = 255;
+                break;
+            }
+        }
+    }
+
+    // Write image data
+    fwrite(img, 3, width * height, fp);
+
+    // Cleanup
+    free(img);
+    fclose(fp);
 }
 
 int main() {
