@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 void save_grid(const char *filename, const int width, const int height, int **grid) {
 
@@ -54,13 +55,48 @@ void save_grid(const char *filename, const int width, const int height, int **gr
     fclose(fp);
 }
 
-int main() {
+int main(int argc, char *argv[]) {
 
-    // Build grid
-    const unsigned int width = 513;
-    const unsigned int height = 513;
+    // Init cmd args
+    unsigned int width = 0;
+    unsigned int height = 0;
+    unsigned int num_cores = 1;
+    unsigned int num_nodes = 1;
 
-    // Allocate memory for array of arrays of ints
+    // Get cmd args
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-s") == 0) {
+            if (i + 2 < argc) {
+                width = atoi(argv[i + 1]);
+                height = atoi(argv[i + 2]);
+                i += 2;
+            } else {
+                printf("Error: -s flag requires two numeric arguments\n");
+                return 1;
+            }
+        } else if (strcmp(argv[i], "-c") == 0) {
+            if (i + 1 < argc) {
+                num_cores = atoi(argv[i + 1]);
+                i += 1;
+            } else {
+                printf("Error: -c flag requires one numeric argument\n");
+                return 1;
+            }
+        } else if (strcmp(argv[i], "-n") == 0) {
+            if (i + 1 < argc) {
+                num_nodes = atoi(argv[i + 1]);
+                i += 1;
+            } else {
+                printf("Error: -n flag requires one numeric argument\n");
+                return 1;
+            }
+        } else {
+            printf("Error: Invalid arguments\n");
+            return 1;
+        }
+    }
+
+    // Allocate memory for grids
     int **old_grid = malloc(height * sizeof(int *));
     int **new_grid = malloc(height * sizeof(int *));
     for (int i = 0; i < height; i++) {
@@ -129,7 +165,9 @@ int main() {
     new_grid = temp;
 
     // Save new_grid as image
-    save_grid("output.ppm", width, height, new_grid);
+    char filename[50];
+    sprintf(filename, "serial_%d_%d_%d_cores_%d_nodes.ppm", width, height, num_cores, num_nodes);
+    save_grid(filename, width, height, new_grid);
 
     // Free the allocated memory
     for (int i = 0; i < height; i++) {

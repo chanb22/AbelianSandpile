@@ -6,7 +6,7 @@ main: main.c
 	gcc main.c -o main
 
 run: main
-	./main
+	./main -s 128 128
 
 clean:
 	rm -f main *.o
