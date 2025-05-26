@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 void save_grid(const char *filename, const int width, const int height, int **grid) {
 
@@ -112,6 +113,9 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    // Start benchmarking timer
+    clock_t start = clock();
+
     // Simulate sand pile
     int is_stable = 0;
     while (!is_stable) {
@@ -159,6 +163,10 @@ int main(int argc, char *argv[]) {
         new_grid = temp;
     }
 
+    // End benchmarking timer
+    clock_t end = clock();
+    double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
+
     // Swap old_grid and new_grid one last time for semantics
     temp = old_grid;
     old_grid = new_grid;
@@ -176,6 +184,9 @@ int main(int argc, char *argv[]) {
     }
     free(old_grid);
     free(new_grid);
+
+    // Print simulation execution time
+    printf("Execution time: %f seconds\n", time_spent);
 
     return 0;
 }
