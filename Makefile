@@ -18,4 +18,4 @@ benchmark: main
 	./main -s 256 256
 	./main -s 512 512
 clean:
-	rm -f main *.o
+	rm -f main *.o *.ppm
