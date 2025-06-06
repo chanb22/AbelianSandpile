@@ -3,7 +3,7 @@
 # Date: 25 May 2025
 
 main: main.c
-	gcc main.c -o main
+	gcc -O2 main.c -o main
 
 run: main
 	./main -s 128 128
