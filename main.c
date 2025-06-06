@@ -30,10 +30,10 @@ void save_grid(const char *filename, const int width, const int height, int **gr
                 // Black
                 break;
             case 1:
-                img[idx + 2] = 255; // Green
+                img[idx + 1] = 255; // Green
                 break;
             case 2:
-                img[idx + 1] = 255; // Blue
+                img[idx + 2] = 255; // Blue
                 break;
             case 3:
                 img[idx + 0] = 255; // Red
