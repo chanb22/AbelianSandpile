@@ -70,7 +70,7 @@ int main(int argc, char *argv[]) {
             if (i + 2 < argc) {
                 width = atoi(argv[i + 1]);
                 height = atoi(argv[i + 2]);
-                i += 2;
+                i += 2; // skip next args
             } else {
                 printf("Error: -s flag requires two numeric arguments\n");
                 return 1;
@@ -78,7 +78,7 @@ int main(int argc, char *argv[]) {
         } else if (strcmp(argv[i], "-t") == 0) {
             if (i + 1 < argc) {
                 num_threads = atoi(argv[i + 1]);
-                i += 1;
+                i += 1; // skip next args
             } else {
                 printf("Error: -t flag requires one numeric argument\n");
                 return 1;

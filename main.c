@@ -61,8 +61,6 @@ int main(int argc, char *argv[]) {
     // Init cmd args
     unsigned int width = 0;
     unsigned int height = 0;
-    unsigned int num_cores = 1;
-    unsigned int num_nodes = 1;
 
     // Get cmd args
     for (int i = 1; i < argc; i++) {
