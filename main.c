@@ -75,22 +75,6 @@ int main(int argc, char *argv[]) {
                 printf("Error: -s flag requires two numeric arguments\n");
                 return 1;
             }
-        } else if (strcmp(argv[i], "-c") == 0) {
-            if (i + 1 < argc) {
-                num_cores = atoi(argv[i + 1]);
-                i += 1;
-            } else {
-                printf("Error: -c flag requires one numeric argument\n");
-                return 1;
-            }
-        } else if (strcmp(argv[i], "-n") == 0) {
-            if (i + 1 < argc) {
-                num_nodes = atoi(argv[i + 1]);
-                i += 1;
-            } else {
-                printf("Error: -n flag requires one numeric argument\n");
-                return 1;
-            }
         } else {
             printf("Error: Invalid arguments\n");
             return 1;
@@ -174,7 +158,7 @@ int main(int argc, char *argv[]) {
 
     // Save new_grid as image
     char filename[50];
-    sprintf(filename, "serial_%d_%d_%d_cores_%d_nodes.ppm", width, height, num_cores, num_nodes);
+    sprintf(filename, "serial_%d_%d.ppm", width, height);
     save_grid(filename, width, height, new_grid);
 
     // Free the allocated memory

@@ -62,8 +62,7 @@ int main(int argc, char *argv[]) {
     // Init cmd args
     unsigned int width = 0;
     unsigned int height = 0;
-    unsigned int num_cores = 1;
-    unsigned int num_nodes = 1;
+    unsigned int num_threads = 1;
 
     // Get cmd args
     for (int i = 1; i < argc; i++) {
@@ -76,20 +75,12 @@ int main(int argc, char *argv[]) {
                 printf("Error: -s flag requires two numeric arguments\n");
                 return 1;
             }
-        } else if (strcmp(argv[i], "-c") == 0) {
+        } else if (strcmp(argv[i], "-t") == 0) {
             if (i + 1 < argc) {
-                num_cores = atoi(argv[i + 1]);
+                num_threads = atoi(argv[i + 1]);
                 i += 1;
             } else {
-                printf("Error: -c flag requires one numeric argument\n");
-                return 1;
-            }
-        } else if (strcmp(argv[i], "-n") == 0) {
-            if (i + 1 < argc) {
-                num_nodes = atoi(argv[i + 1]);
-                i += 1;
-            } else {
-                printf("Error: -n flag requires one numeric argument\n");
+                printf("Error: -t flag requires one numeric argument\n");
                 return 1;
             }
         } else {
@@ -98,7 +89,9 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    // Allocate memory for grids
+    // Set number of threads
+    omp_set_num_threads(num_threads);
+
     int **old_grid = malloc(height * sizeof(int *));
     int **new_grid = malloc(height * sizeof(int *));
     for (int i = 0; i < height; i++) {
@@ -125,7 +118,7 @@ int main(int argc, char *argv[]) {
         while (!is_stable) {
             // Assume iteration is stable
             #pragma omp barrier
-            
+
             #pragma omp single
             {
                 is_stable = 1;
@@ -188,7 +181,7 @@ int main(int argc, char *argv[]) {
 
     // Save new_grid as image
     char filename[50];
-    sprintf(filename, "omp_%d_%d_%d_cores_%d_nodes.ppm", width, height, num_cores, num_nodes);
+    sprintf(filename, "omp_%d_%d_%d_thread(s).ppm", width, height, num_threads);
     save_grid(filename, width, height, new_grid);
 
     // Free the allocated memory

@@ -1,3 +1,4 @@
 main
+main-omp
 *.o
 *.ppm
