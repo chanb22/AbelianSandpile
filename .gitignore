@@ -1,5 +1,6 @@
 main
 main-omp
 *.o
+*.out
 *.ppm
 *.csv
