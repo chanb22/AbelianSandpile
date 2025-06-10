@@ -192,8 +192,8 @@ int main(int argc, char *argv[]) {
     free(old_grid);
     free(new_grid);
 
-    // Print simulation execution time
-    printf("Execution time: %f seconds\n", time_spent);
+    // Print simulation execution time in seconds
+    printf("%f", time_spent);
 
     return 0;
 }
