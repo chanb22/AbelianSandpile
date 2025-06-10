@@ -57,6 +57,14 @@ void save_grid(const char *filename, const int width, const int height, int **gr
     fclose(fp);
 }
 
+int** create_grid(unsigned int rows, unsigned int cols) {
+    int **grid = malloc(rows * sizeof(int *));
+    for (int i = 0; i < rows; i++) {
+        grid[i] = malloc(cols * sizeof(int));
+    }
+    return grid;
+}
+
 int main(int argc, char *argv[]) {
 
     // Init cmd args
@@ -92,12 +100,9 @@ int main(int argc, char *argv[]) {
     // Set number of threads
     omp_set_num_threads(num_threads);
 
-    int **old_grid = malloc(height * sizeof(int *));
-    int **new_grid = malloc(height * sizeof(int *));
-    for (int i = 0; i < height; i++) {
-        old_grid[i] = malloc(width * sizeof(int));
-        new_grid[i] = malloc(width * sizeof(int));
-    }
+    // Allocate memory for grids
+    int **old_grid = create_grid(height, width);
+    int **new_grid = create_grid(height, width);
     int **temp;
 
     // Init old_grid
