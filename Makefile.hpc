@@ -5,16 +5,29 @@
 all: serial omp mpi hybrid
 
 serial: serial.c
+	module purge
+	module load chpc/parallel_studio_xe/18.0.2/2018.2.046
+	source /apps/compilers/intel/parallel_studio_xe_2018_update2/compilers_and_libraries_2018.2.199/linux/mpi/intel64/bin/mpivars.sh
 	icc -std=c99 -O2 serial.c -o serial
 
 omp: omp.c
+	module purge
+	module load chpc/parallel_studio_xe/18.0.2/2018.2.046
+	source /apps/compilers/intel/parallel_studio_xe_2018_update2/compilers_and_libraries_2018.2.199/linux/mpi/intel64/bin/mpivars.sh
 	icc -std=c99 -O2 -fopenmp omp.c -o omp
 
 mpi: mpi.c
+	module purge
+	module load chpc/parallel_studio_xe/18.0.2/2018.2.046
+	source /apps/compilers/intel/parallel_studio_xe_2018_update2/compilers_and_libraries_2018.2.199/linux/mpi/intel64/bin/mpivars.sh
 	mpicc -std=c99 -O2 mpi.c -o mpi
 
 hybrid: hybrid.c
+	module purge
+	module load chpc/parallel_studio_xe/18.0.2/2018.2.046
+	source /apps/compilers/intel/parallel_studio_xe_2018_update2/compilers_and_libraries_2018.2.199/linux/mpi/intel64/bin/mpivars.sh
 	mpicc -std=c99 -O2 -fopenmp hybrid.c -o hybrid
 
 clean:
+	module purge
 	rm -f serial omp mpi hybrid *.o *.out *.ppm *.csv
