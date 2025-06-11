@@ -1,0 +1,20 @@
+# Makefile for Abelian Sandpile on HPC Lengau using Intel compiler
+# Author: Channing Bellamy, based on original Makefile by Unays Bhad (BHDUNA001)
+# Date: 11 June 2025
+
+all: serial omp mpi hybrid
+
+serial: serial.c
+	icc -std=c99 -O2 serial.c -o serial
+
+omp: omp.c
+	icc -std=c99 -O2 -fopenmp omp.c -o omp
+
+mpi: mpi.c
+	mpicc -std=c99 -O2 mpi.c -o mpi
+
+hybrid: hybrid.c
+	mpicc -std=c99 -O2 -fopenmp hybrid.c -o hybrid
+
+clean:
+	rm -f serial omp mpi hybrid *.o *.out *.ppm *.csv
