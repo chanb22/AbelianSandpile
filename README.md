@@ -7,7 +7,8 @@ Simulate an Abelian Sandpile.
 - main.cpp: driver file for program
 
 ## Installation
-1. Run `make` to compile.
+1. Ensure `gcc`, `openmpi-bin` and `libopenmpi-dev` are installed when using Ubuntu.
+2. Run `make` to compile.
 
 ## Usage
 Run `make run` to observe that the program works.
