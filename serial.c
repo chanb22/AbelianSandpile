@@ -56,14 +56,6 @@ void save_grid(const char *filename, const int width, const int height, int **gr
     fclose(fp);
 }
 
-int** create_grid(unsigned int rows, unsigned int cols) {
-    int **grid = malloc(rows * sizeof(int *));
-    for (int i = 0; i < rows; i++) {
-        grid[i] = malloc(cols * sizeof(int));
-    }
-    return grid;
-}
-
 int main(int argc, char *argv[]) {
 
     // Init cmd args
@@ -87,17 +79,17 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    // Allocate memory for grids
-    int **old_grid = create_grid(height, width);
-    int **new_grid = create_grid(height, width);
-    int **temp;
-
-    // Init old_grid
+    // Allocate memory for grids and initialize old grid
+    int **old_grid = malloc(height * sizeof(int *));
+    int **new_grid = malloc(height * sizeof(int *));
     for (int y = 0; y < height; y++) {
+        new_grid[y] = malloc(width * sizeof(int));
+        old_grid[y] = malloc(width * sizeof(int));
         for (int x = 0; x < width; x++) {
             old_grid[y][x] = 4;
         }
     }
+    int **temp;
 
     // Start benchmarking timer
     clock_t start = clock();
@@ -142,21 +134,21 @@ int main(int argc, char *argv[]) {
 
         // Swap old_grid and new_grid
         // old_grid should be new_grid for next iteration
-        // new_grid can be any garbage date since it will be immediately overwritten
+        // new_grid can be any garbage data since it will be immediately overwritten
         // (in practice we let the garbage data be old_grid)
         temp = old_grid;
         old_grid = new_grid;
         new_grid = temp;
     }
 
-    // End benchmarking timer
-    clock_t end = clock();
-    double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
-
     // Swap old_grid and new_grid one last time for semantics
     temp = old_grid;
     old_grid = new_grid;
     new_grid = temp;
+
+    // End benchmarking timer
+    clock_t end = clock();
+    double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
 
     // Save new_grid as image
     char filename[50];
@@ -169,7 +161,9 @@ int main(int argc, char *argv[]) {
         free(new_grid[i]);
     }
     free(old_grid);
+    old_grid = NULL;
     free(new_grid);
+    new_grid = NULL;
 
     // Print simulation execution time in seconds
     printf("%f\n", time_spent);

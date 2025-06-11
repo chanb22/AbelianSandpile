@@ -3,6 +3,7 @@
 #include <string.h>
 #include <mpi.h>
 
+// used to index into a 1D/flat array as if it was 2D
 #define INDEX(y, x) ((y) * width + (x))
 
 void save_grid(const char *filename, const int width, const int height, int *grid) {
@@ -81,12 +82,14 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    // Initialize MPI and get communication rank and number of processes
     MPI_Init(&argc, &argv);
-
     int rank, size;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
 
+    // Calculations to split grid evenly among ranks
+    // If unevenly split, will give 1 extra row to each rank starting from 0
     int num_rows = height / size;
     int remainder = height % size;
     int start_row_offset = remainder;
@@ -103,6 +106,13 @@ int main(int argc, char *argv[]) {
     int *new_grid = calloc(height * width, sizeof(int)); // calloc initializes grid to all 0;
     int *temp;
 
+    // Initialize old_grid
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            old_grid[INDEX(y, x)] = 4;
+        }
+    }
+
     // Calculate parameters for Gatherv to combine grids for final grid at the end
     int *recvcounts = malloc(size * sizeof(int));
     int *displs = malloc(size * sizeof(int));
@@ -118,13 +128,7 @@ int main(int argc, char *argv[]) {
         offset += recvcounts[i];
     }
 
-    // Init old_grid
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            old_grid[INDEX(y, x)] = 4;
-        }
-    }
-
+    // Wait for all processes to arrive before starting timer
     MPI_Barrier(MPI_COMM_WORLD);
     double start;
     // Start benchmarking timer on master process only
@@ -171,21 +175,25 @@ int main(int argc, char *argv[]) {
             }
         }
 
+        // Transfer ONLY the bordering rows on top/bottom
+        // Limiting to the bordering rows saves on communication I/O
         if (rank > 0) {
+            // We only transfer the top border if we're not rank 0 (nothing is above it)
             MPI_Sendrecv(&new_grid[start_row * width], width, MPI_INT, rank - 1, 0,
                          &new_grid[(start_row - 1) * width], width, MPI_INT, rank - 1, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
         }
         if (rank < (size - 1)) {
+            // We only transfer the bottom border if we're not the last rank (nothing is below it)
             MPI_Sendrecv(&new_grid[(end_row - 1) * width], width, MPI_INT, rank + 1, 1,
                          &new_grid[end_row * width], width, MPI_INT, rank + 1, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
         }
 
-        // Check if all processes are stable by reduction
+        // Check if all processes have reached a stable state by reduction
         MPI_Allreduce(&local_is_stable, &is_stable, 1, MPI_INT, MPI_LAND, MPI_COMM_WORLD);
 
         // Swap old_grid and new_grid
         // old_grid should be new_grid for next iteration
-        // new_grid can be any garbage date since it will be immediately overwritten
+        // new_grid can be any garbage data since it will be immediately overwritten
         // (in practice we let the garbage data be old_grid)
         temp = old_grid;
         old_grid = new_grid;
@@ -197,31 +205,40 @@ int main(int argc, char *argv[]) {
     old_grid = new_grid;
     new_grid = temp;
 
+    // Gather each split section and send to rank 0 to combine into a single final grid
     MPI_Gatherv(&new_grid[start_row * width], (end_row - start_row) * width, MPI_INT,
                 new_grid, recvcounts, displs, MPI_INT, 0, MPI_COMM_WORLD);
 
+    // Wait for all processes to arrive before we finish the timer
     MPI_Barrier(MPI_COMM_WORLD);
     // End benchmarking timer
     double end;
     double time_spent;
+    // Perform timing calculations and write out image only on rank 0
     if (rank == 0) {
         end = MPI_Wtime();
         time_spent = (double)(end - start);
 
         // Save new_grid as image
         char filename[50];
-        sprintf(filename, "mpi_%d_%d.ppm", width, height);
+        sprintf(filename, "mpi_%d_%d_%dp.ppm", width, height, size);
         save_grid(filename, width, height, new_grid);
     }
 
+    // Free the allocated memory
     free(old_grid);
+    old_grid = NULL;
     free(new_grid);
+    new_grid = NULL;
     free(recvcounts);
+    recvcounts = NULL;
     free(displs);
+    displs = NULL;
 
+    // Finalize MPI
     MPI_Finalize();
 
-    // Print simulation execution time in seconds
+    // Print simulation execution time in seconds only as rank 0
     if (rank == 0) {
         printf("%f\n", time_spent);
     }

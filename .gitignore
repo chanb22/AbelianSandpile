@@ -1,7 +1,8 @@
-main
-main-omp
 *.o
 *.out
 *.ppm
 *.csv
 .vscode/
+serial
+omp
+mpi
