@@ -19,7 +19,7 @@ for size in "${sizes[@]}"; do
     echo -n '' >> "$size_serial_file"
     # Run for multiple iter, shown as columns, for average/median calc
     for ((i=1; i<$num_iter+1; i++)); do
-        ./main -s "$size" "$size" >> "$size_serial_file"
+        ./serial -s "$size" "$size" >> "$size_serial_file"
         echo -n ',' >> "$size_serial_file"
         # Print completion
         echo "Exp #""$i"": serial""_$size""_$size"
@@ -39,7 +39,7 @@ for size in "${sizes[@]}"; do
         # Run for multiple iter, shown as columns, for average/median calc
         echo -n "$thread" >> "$size_omp_file"
         for ((i=1; i<$num_iter+1; i++)); do
-            ./main-omp -s "$size" "$size" -t "$thread">> "$size_omp_file"
+            ./omp -s "$size" "$size" -t "$thread">> "$size_omp_file"
             echo -n ',' >> "$size_omp_file"
             # Print completion
             echo "Exp #""$i"": serial""_$size""_$size""_$thread""_thread(s)"
