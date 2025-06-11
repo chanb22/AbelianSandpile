@@ -150,19 +150,19 @@ int main(int argc, char *argv[]) {
                 new_grid[INDEX(y, x)] = old_grid[INDEX(y, x)] % 4;
 
                 // Update right neighbour
-                if (x + 1 < width) {
+                if (x < (width - 1)) {
                     new_grid[INDEX(y, x)] += old_grid[INDEX(y, x + 1)] / 4;
                 }
                 // Update left neighbour
-                if (x - 1 > 0) {
+                if (x > 0) {
                     new_grid[INDEX(y, x)] += old_grid[INDEX(y, x - 1)] / 4;
                 }
                 // Update below neighbour
-                if (y + 1 < height) {
+                if (y < (height - 1)) {
                     new_grid[INDEX(y, x)] += old_grid[INDEX(y + 1, x)] / 4;
                 }
                 // Update above neighbour
-                if (y - 1 > 0) {
+                if (y > 0) {
                     new_grid[INDEX(y, x)] += old_grid[INDEX(y - 1, x)] / 4;
                 }
 
