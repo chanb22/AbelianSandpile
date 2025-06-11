@@ -145,7 +145,6 @@ int main(int argc, char *argv[]) {
 
         // Process iteration and update stability
         for (int y = start_row; y < end_row; y++) {
-            //break;
             for (int x = 0; x < width; x++) {
 
                 // Update self
