@@ -1,8 +1,8 @@
 #!/bin/bash
 #PBS -P WCHPC
-#PBS -N abelian_mpi
+#PBS -N abelian_hybrid8
 #PBS -l select=8:ncpus=24:mpiprocs=24:mem=4gb
-#PBS -l walltime=01:00:00
+#PBS -l walltime=00:30:00
 #PBS -q normal
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
