@@ -4,3 +4,4 @@ main-omp
 *.out
 *.ppm
 *.csv
+.vscode/
