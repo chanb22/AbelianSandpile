@@ -13,8 +13,11 @@ omp: omp.c
 mpi: mpi.c
 	mpicc -O2 mpi.c -o mpi
 
+hybrid: hybrid.c
+	mpicc -O2 -fopenmp hybrid.c -o hybrid
+
 benchmark: all
 	./automate_benchmarking.sh
 
 clean:
-	rm -f serial omp mpi *.o *.out *.ppm *.csv
+	rm -f serial omp mpi hybrid *.o *.out *.ppm *.csv
