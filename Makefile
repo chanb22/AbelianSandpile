@@ -2,7 +2,7 @@
 # Author: Unays Bhad (BHDUNA001)
 # Date: 25 May 2025
 
-all: serial omp mpi
+all: serial omp mpi hybrid
 
 serial: serial.c
 	gcc -O2 serial.c -o serial
