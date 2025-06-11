@@ -24,3 +24,4 @@ cp $PBS_NODEFILE hostfile
 ./serial -s 128 128
 ./serial -s 256 256
 ./serial -s 512 512
+#./serial -s 1024 1024
