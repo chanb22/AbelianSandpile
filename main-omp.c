@@ -129,7 +129,7 @@ int main(int argc, char *argv[]) {
                 is_stable = 1;
             }
 
-            #pragma omp for reduction(&&: is_stable)
+            #pragma omp for
             // Process iteration and update stability
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
