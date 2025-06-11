@@ -96,7 +96,12 @@ int main(int argc, char *argv[]) {
     omp_set_num_threads(num_threads);
 
     // Initialize MPI and get communication rank and number of processes
-    MPI_Init(&argc, &argv);
+    int provided;
+    MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &provided);
+    if (provided < MPI_THREAD_MULTIPLE) {
+        fprintf(stderr, "This MPI implementation doesn't provide MPI_THREAD_MULTIPLE\n");
+        MPI_Abort(MPI_COMM_WORLD, 1);
+    }
     int rank, size;
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
@@ -163,8 +168,8 @@ int main(int argc, char *argv[]) {
                 local_is_stable = 1;
             }
 
-            #pragma omp for
             // Process iteration and update stability
+            #pragma omp for
             for (int y = start_row; y < end_row; y++) {
                 for (int x = 0; x < width; x++) {
                     // Update self
