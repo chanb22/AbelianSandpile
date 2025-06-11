@@ -15,10 +15,9 @@ module load chpc/parallel_studio_xe/18.0.2/2018.2.046
 source /apps/compilers/intel/parallel_studio_xe_2018_update2/compilers_and_libraries_2018.2.199/linux/mpi/intel64/bin/mpivars.sh
 
 cd $PBS_O_WORKDIR
-nproc=`cat $PBS_NODEFILE | wc -l`
 cp $PBS_NODEFILE hostfile
 
-#icc -std=c99 -O2 omp.c -o omp
+#icc -std=c99 -O2 -fopenmp omp.c -o omp
 
 ./omp -s 32 32 -t 1
 ./omp -s 32 32 -t 2
