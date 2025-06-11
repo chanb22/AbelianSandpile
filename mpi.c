@@ -223,7 +223,7 @@ int main(int argc, char *argv[]) {
 
     // Print simulation execution time in seconds
     if (rank == 0) {
-        printf("%f\n", time_spent);
+        printf("%f", time_spent);
     }
 
     return 0;
