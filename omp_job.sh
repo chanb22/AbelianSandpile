@@ -2,7 +2,7 @@
 #PBS -P WCHPC
 #PBS -N abelian_omp
 #PBS -l select=1:ncpus=24:mpiprocs=24:mem=4gb
-#PBS -l walltime=00:10:00
+#PBS -l walltime=01:15:00
 #PBS -q smp
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
@@ -47,6 +47,20 @@ cp $PBS_NODEFILE hostfile
 ./omp -s 256 256 -t 16
 ./omp -s 256 256 -t 24
 
+./omp -s 256 256 -t 1
+./omp -s 256 256 -t 2
+./omp -s 256 256 -t 4
+./omp -s 256 256 -t 8
+./omp -s 256 256 -t 16
+./omp -s 256 256 -t 24
+
+./omp -s 384 384 -t 1
+./omp -s 384 384 -t 2
+./omp -s 384 384 -t 4
+./omp -s 384 384 -t 8
+./omp -s 384 384 -t 16
+./omp -s 384 384 -t 24
+
 ./omp -s 512 512 -t 1
 ./omp -s 512 512 -t 2
 ./omp -s 512 512 -t 4
@@ -54,10 +68,16 @@ cp $PBS_NODEFILE hostfile
 ./omp -s 512 512 -t 16
 ./omp -s 512 512 -t 24
 
-#./omp -s 1024 1024 -t 1
-#./omp -s 1024 1024 -t 2
-#./omp -s 1024 1024 -t 4
-#./omp -s 1024 1024 -t 8
-#./omp -s 1024 1024 -t 16
-#./omp -s 1024 1024 -t 24
+./omp -s 768 768 -t 1
+./omp -s 768 768 -t 2
+./omp -s 768 768 -t 4
+./omp -s 768 768 -t 8
+./omp -s 768 768 -t 16
+./omp -s 768 768 -t 24
 
+./omp -s 1024 1024 -t 1
+./omp -s 1024 1024 -t 2
+./omp -s 1024 1024 -t 4
+./omp -s 1024 1024 -t 8
+./omp -s 1024 1024 -t 16
+./omp -s 1024 1024 -t 24

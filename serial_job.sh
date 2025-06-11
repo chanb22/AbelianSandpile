@@ -2,7 +2,7 @@
 #PBS -P WCHPC
 #PBS -N abelian_serial
 #PBS -l select=1:ncpus=1:mpiprocs=1:mem=1gb
-#PBS -l walltime=00:05:00
+#PBS -l walltime=00:45:00
 #PBS -q serial
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
@@ -23,5 +23,7 @@ cp $PBS_NODEFILE hostfile
 ./serial -s 64 64
 ./serial -s 128 128
 ./serial -s 256 256
+./serial -s 384 384
 ./serial -s 512 512
-#./serial -s 1024 1024
+./serial -s 768 768
+./serial -s 1024 1024

@@ -2,7 +2,7 @@
 #PBS -P WCHPC
 #PBS -N abelian_mpi
 #PBS -l select=1:ncpus=24:mpiprocs=24:mem=4gb
-#PBS -l walltime=00:15:00
+#PBS -l walltime=01:00:00
 #PBS -q smp
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
@@ -31,8 +31,14 @@ mpirun -np 24 ./hybrid -s 128 128 -t 1
 mpirun -np 1 ./hybrid -s 256 256 -t 24
 mpirun -np 24 ./hybrid -s 256 256 -t 1
 
+mpirun -np 1 ./hybrid -s 384 384 -t 24
+mpirun -np 24 ./hybrid -s 384 384 -t 1
+
 mpirun -np 1 ./hybrid -s 512 512 -t 24
 mpirun -np 24 ./hybrid -s 512 512 -t 1
 
-#mpirun -np 1 ./hybrid -s 1024 1024 -t 24
-#mpirun -np 24 ./hybrid -s 1024 1024 -t 1
+mpirun -np 1 ./hybrid -s 768 768 -t 24
+mpirun -np 24 ./hybrid -s 768 768 -t 1
+
+mpirun -np 1 ./hybrid -s 1024 1024 -t 24
+mpirun -np 24 ./hybrid -s 1024 1024 -t 1

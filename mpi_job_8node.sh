@@ -2,7 +2,7 @@
 #PBS -P WCHPC
 #PBS -N abelian_mpi
 #PBS -l select=8:ncpus=24:mpiprocs=24:mem=4gb
-#PBS -l walltime=00:15:00
+#PBS -l walltime=01:00:00
 #PBS -q normal
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
@@ -19,9 +19,11 @@ cp $PBS_NODEFILE hostfile
 
 #mpicc -std=c99 -O2 mpi.c -o mpi
 
-mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 32 32
-mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 64 64
-mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 128 128
+mpirun -np 32 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 32 32
+mpirun -np 64 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 64 64
+mpirun -np 128 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 128 128
 mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 256 256
+mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 384 384
 mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 512 512
-#mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 1024 1024
+mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 768 768
+mpirun -np 192 -ppn 24 -f $PBS_NODEFILE -r ssh -ib ./mpi -s 1024 1024

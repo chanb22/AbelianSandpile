@@ -2,7 +2,7 @@
 #PBS -P WCHPC
 #PBS -N abelian_mpi
 #PBS -l select=1:ncpus=24:mpiprocs=24:mem=4gb
-#PBS -l walltime=00:15:00
+#PBS -l walltime=01:15:00
 #PBS -q smp
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
@@ -47,6 +47,13 @@ mpirun -np 8 ./mpi -s 256 256
 mpirun -np 16 ./mpi -s 256 256
 mpirun -np 24 ./mpi -s 256 256
 
+mpirun -np 1 ./mpi -s 384 384
+mpirun -np 2 ./mpi -s 384 384
+mpirun -np 4 ./mpi -s 384 384
+mpirun -np 8 ./mpi -s 384 384
+mpirun -np 16 ./mpi -s 384 384
+mpirun -np 24 ./mpi -s 384 384
+
 mpirun -np 1 ./mpi -s 512 512
 mpirun -np 2 ./mpi -s 512 512
 mpirun -np 4 ./mpi -s 512 512
@@ -54,9 +61,16 @@ mpirun -np 8 ./mpi -s 512 512
 mpirun -np 16 ./mpi -s 512 512
 mpirun -np 24 ./mpi -s 512 512
 
-#mpirun -np 1 ./mpi -s 1024 1024
-#mpirun -np 2 ./mpi -s 1024 1024
-#mpirun -np 4 ./mpi -s 1024 1024
-#mpirun -np 8 ./mpi -s 1024 1024
-#mpirun -np 16 ./mpi -s 1024 1024
-#mpirun -np 24 ./mpi -s 1024 1024
+mpirun -np 1 ./mpi -s 768 768
+mpirun -np 2 ./mpi -s 768 768
+mpirun -np 4 ./mpi -s 768 768
+mpirun -np 8 ./mpi -s 768 768
+mpirun -np 16 ./mpi -s 768 768
+mpirun -np 24 ./mpi -s 768 768
+
+mpirun -np 1 ./mpi -s 1024 1024
+mpirun -np 2 ./mpi -s 1024 1024
+mpirun -np 4 ./mpi -s 1024 1024
+mpirun -np 8 ./mpi -s 1024 1024
+mpirun -np 16 ./mpi -s 1024 1024
+mpirun -np 24 ./mpi -s 1024 1024
