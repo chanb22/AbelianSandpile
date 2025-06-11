@@ -138,10 +138,11 @@ int main(int argc, char *argv[]) {
 
     // Simulate sand pile
     int is_stable = 0;
+    int local_is_stable = 1;
     while (!is_stable) {
 
         // Assume iteration is stable
-        int local_is_stable = 1;
+        local_is_stable = 1;
 
         // Process iteration and update stability
         for (int y = start_row; y < end_row; y++) {
@@ -198,13 +199,8 @@ int main(int argc, char *argv[]) {
         new_grid = temp;
     }
 
-    // Swap old_grid and new_grid one last time for semantics
-    temp = old_grid;
-    old_grid = new_grid;
-    new_grid = temp;
-
     // Gather each split section and send to rank 0 to combine into a single final grid
-    MPI_Gatherv(&new_grid[start_row * width], (end_row - start_row) * width, MPI_INT,
+    MPI_Gatherv(&old_grid[start_row * width], (end_row - start_row) * width, MPI_INT,
                 new_grid, recvcounts, displs, MPI_INT, 0, MPI_COMM_WORLD);
 
     // Wait for all processes to arrive before we finish the timer

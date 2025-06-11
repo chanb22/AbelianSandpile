@@ -228,13 +228,8 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    // Swap old_grid and new_grid one last time for semantics
-    temp = old_grid;
-    old_grid = new_grid;
-    new_grid = temp;
-
     // Gather each split section and send to rank 0 to combine into a single final grid
-    MPI_Gatherv(&new_grid[start_row * width], (end_row - start_row) * width, MPI_INT,
+    MPI_Gatherv(&old_grid[start_row * width], (end_row - start_row) * width, MPI_INT,
                 new_grid, recvcounts, displs, MPI_INT, 0, MPI_COMM_WORLD);
 
     // Wait for all processes to arrive before we finish the timer
