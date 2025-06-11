@@ -219,7 +219,7 @@ int main(int argc, char *argv[]) {
 
         // Save new_grid as image
         char filename[50];
-        sprintf(filename, "mpi_%d_%d_%dp.ppm", width, height, size);
+        sprintf(filename, "mpi_%dx%d_%dp.ppm", width, height, size);
         save_grid(filename, width, height, new_grid);
     }
 

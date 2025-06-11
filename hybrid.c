@@ -249,7 +249,7 @@ int main(int argc, char *argv[]) {
 
         // Save new_grid as image
         char filename[50];
-        sprintf(filename, "hybrid_%d_%d_%dp_%dt.ppm", width, height, size, num_threads);
+        sprintf(filename, "hybrid_%dx%d_%dp_%dt.ppm", width, height, size, num_threads);
         save_grid(filename, width, height, new_grid);
     }
 

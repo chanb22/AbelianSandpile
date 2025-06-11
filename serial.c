@@ -151,7 +151,7 @@ int main(int argc, char *argv[]) {
 
     // Save new_grid as image
     char filename[50];
-    sprintf(filename, "serial_%d_%d.ppm", width, height);
+    sprintf(filename, "serial_%dx%d.ppm", width, height);
     save_grid(filename, width, height, new_grid);
 
     // Free the allocated memory

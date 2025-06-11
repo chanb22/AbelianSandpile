@@ -175,7 +175,7 @@ int main(int argc, char *argv[]) {
 
     // Save new_grid as image
     char filename[50];
-    sprintf(filename, "omp_%d_%d_%dt.ppm", width, height, num_threads);
+    sprintf(filename, "omp_%dx%d_%dt.ppm", width, height, num_threads);
     save_grid(filename, width, height, new_grid);
 
     // Free the allocated memory
