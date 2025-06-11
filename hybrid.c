@@ -157,19 +157,14 @@ int main(int argc, char *argv[]) {
     // Simulate sand pile
     int is_stable = 0;
     int local_is_stable = 1;
-    #pragma omp parallel
     {
         while (!is_stable) {
             // Assume iteration is stable
-            #pragma omp barrier
             
-            #pragma omp single
-            {
-                local_is_stable = 1;
-            }
+            local_is_stable = 1;
 
             // Process iteration and update stability
-            #pragma omp for
+            #pragma omp parallel for reduction(&:local_is_stable)
             for (int y = start_row; y < end_row; y++) {
                 for (int x = 0; x < width; x++) {
                     // Update self
@@ -199,32 +194,30 @@ int main(int argc, char *argv[]) {
                 }
             }
 
-            #pragma omp single
-            {
-                // Transfer ONLY the bordering rows on top/bottom
-                // Limiting to the bordering rows saves on communication I/O
-                if (rank > 0) {
-                    // We only transfer the top border if we're not rank 0 (nothing is above it)
-                    MPI_Sendrecv(&new_grid[start_row * width], width, MPI_INT, rank - 1, 0,
-                                 &new_grid[(start_row - 1) * width], width, MPI_INT, rank - 1, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-                }
-                if (rank < (size - 1)) {
-                    // We only transfer the bottom border if we're not the last rank (nothing is below it)
-                    MPI_Sendrecv(&new_grid[(end_row - 1) * width], width, MPI_INT, rank + 1, 1,
-                                 &new_grid[end_row * width], width, MPI_INT, rank + 1, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-                }
-
-                // Check if all processes have reached a stable state by reduction
-                MPI_Allreduce(&local_is_stable, &is_stable, 1, MPI_INT, MPI_LAND, MPI_COMM_WORLD);
-
-                // Swap old_grid and new_grid
-                // old_grid should be new_grid for next iteration
-                // new_grid can be any garbage data since it will be immediately overwritten
-                // (in practice we let the garbage data be old_grid)
-                temp = old_grid;
-                old_grid = new_grid;
-                new_grid = temp;
+            // Transfer ONLY the bordering rows on top/bottom
+            // Limiting to the bordering rows saves on communication I/O
+            if (rank > 0) {
+                // We only transfer the top border if we're not rank 0 (nothing is above it)
+                MPI_Sendrecv(&new_grid[start_row * width], width, MPI_INT, rank - 1, 0,
+                             &new_grid[(start_row - 1) * width], width, MPI_INT, rank - 1, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
             }
+            
+            if (rank < (size - 1)) {
+                // We only transfer the bottom border if we're not the last rank (nothing is below it)
+                MPI_Sendrecv(&new_grid[(end_row - 1) * width], width, MPI_INT, rank + 1, 1,
+                             &new_grid[end_row * width], width, MPI_INT, rank + 1, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+            }
+
+            // Check if all processes have reached a stable state by reduction
+            MPI_Allreduce(&local_is_stable, &is_stable, 1, MPI_INT, MPI_LAND, MPI_COMM_WORLD);
+
+            // Swap old_grid and new_grid
+            // old_grid should be new_grid for next iteration
+            // new_grid can be any garbage data since it will be immediately overwritten
+            // (in practice we let the garbage data be old_grid)
+            temp = old_grid;
+            old_grid = new_grid;
+            new_grid = temp;
         }
     }
 
