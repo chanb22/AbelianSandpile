@@ -104,7 +104,6 @@ int main(int argc, char *argv[]) {
         // Process iteration and update stability
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-
                 // Update self
                 new_grid[y][x] = old_grid[y][x] % 4;
 

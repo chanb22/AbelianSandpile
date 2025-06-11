@@ -146,7 +146,6 @@ int main(int argc, char *argv[]) {
         // Process iteration and update stability
         for (int y = start_row; y < end_row; y++) {
             for (int x = 0; x < width; x++) {
-
                 // Update self
                 new_grid[INDEX(y, x)] = old_grid[INDEX(y, x)] % 4;
 
