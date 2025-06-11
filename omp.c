@@ -189,7 +189,7 @@ int main(int argc, char *argv[]) {
     new_grid = NULL;
 
     // Print simulation execution time in seconds
-    printf("%f", time_spent);
+    printf("%f\n", time_spent);
 
     return 0;
 }
