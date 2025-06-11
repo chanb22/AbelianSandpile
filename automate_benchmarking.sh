@@ -24,7 +24,7 @@ for size in "${sizes[@]}"; do
         ./serial -s "$size" "$size" >> "$size_serial_file"
         echo -n ',' >> "$size_serial_file"
         # Print completion
-        echo "Exp #""$i"": serial""_$size""_$size"
+        echo "Exp #""$i"": serial""_$size""x$size"
     done
     # Remove last comma from end of line
     head -c -1 "$size_serial_file" > temp.csv && mv temp.csv "$size_serial_file"
@@ -44,7 +44,7 @@ for size in "${sizes[@]}"; do
             ./omp -s "$size" "$size" -t "$thread">> "$size_omp_file"
             echo -n ',' >> "$size_omp_file"
             # Print completion
-            echo "Exp #""$i"": serial""_$size""_$size""_$thread""_thread(s)"
+            echo "Exp #""$i"": omp""_$size""x$size""_$thread""_thread(s)"
         done
         # Remove last comma from end of line
         head -c -1 "$size_omp_file" > temp.csv && mv temp.csv "$size_omp_file"
@@ -69,7 +69,7 @@ for size in "${sizes[@]}"; do
             mpirun -np "$process" ./mpi -s "$size" "$size" >> "$size_mpi_file"
             echo -n ',' >> "$size_mpi_file"
             # Print completion
-            echo "Exp #""$i"": mpi""_$size""_$size""_$process""_process(es)"
+            echo "Exp #""$i"": mpi""_$size""x$size""_$process""_process(es)"
         done
         # Remove last comma from end of line
         head -c -1 "$size_mpi_file" > temp.csv && mv temp.csv "$size_mpi_file"
