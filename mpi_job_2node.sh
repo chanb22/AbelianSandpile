@@ -7,8 +7,8 @@
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
 #PBS -r n
-#PBS -o /mnt/lustre/users/student06/mpi_out
-#PBS -e /mnt/lustre/users/student06/mpi_error
+#PBS -o /mnt/lustre/users/student06/mpi2_out
+#PBS -e /mnt/lustre/users/student06/mpi2_error
 
 module purge
 module load chpc/parallel_studio_xe/18.0.2/2018.2.046

@@ -7,8 +7,8 @@
 #PBS -m abe
 #PBS -M bllcha013@myuct.ac.za
 #PBS -r n
-#PBS -o /mnt/lustre/users/student06/mpi_out
-#PBS -e /mnt/lustre/users/student06/mpi_error
+#PBS -o /mnt/lustre/users/student06/mpi1_out
+#PBS -e /mnt/lustre/users/student06/mpi1_error
 
 module purge
 module load chpc/parallel_studio_xe/18.0.2/2018.2.046
@@ -54,7 +54,7 @@ mpirun -np 8 ./mpi -s 512 512
 mpirun -np 16 ./mpi -s 512 512
 mpirun -np 24 ./mpi -s 512 512
 
-#mpirun -np $nproc ./mpi -s 1024 1024
+#mpirun -np 1 ./mpi -s 1024 1024
 #mpirun -np 2 ./mpi -s 1024 1024
 #mpirun -np 4 ./mpi -s 1024 1024
 #mpirun -np 8 ./mpi -s 1024 1024
