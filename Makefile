@@ -2,16 +2,19 @@
 # Author: Unays Bhad (BHDUNA001)
 # Date: 25 May 2025
 
-all: main main-omp
+all: serial omp mpi
 
-main: main.c
-	gcc main.c -o main
+serial: serial.c
+	gcc -O2 serial.c -o serial
 
-main-omp: main-omp.c
-	gcc main-omp.c -o main-omp -fopenmp
+omp: omp.c
+	gcc -O2 -fopenmp omp.c -o omp
+
+mpi: mpi.c
+	mpicc -O2 mpi.c -o mpi
 
 benchmark: all
 	./automate_benchmarking.sh
 
 clean:
-	rm -f main main-omp *.o *.ppm
+	rm -f serial omp mpi *.o *.out *.ppm *.csv

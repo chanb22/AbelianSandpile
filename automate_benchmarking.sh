@@ -10,7 +10,7 @@ do
     echo -n "for_size_" >> omp.csv && echo -n $size >> omp.csv && echo -n ':,' >> omp.csv
     for thread in "${threads[@]}"
     do
-        ./main-omp -s $size $size -t $thread >> omp.csv && echo -n ',' >> omp.csv
+        ./omp -s $size $size -t $thread >> omp.csv && echo -n ',' >> omp.csv
     done
     head -c -1 omp.csv > temp.csv && mv temp.csv omp.csv
     echo "" >> omp.csv
