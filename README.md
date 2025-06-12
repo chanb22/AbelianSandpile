@@ -15,6 +15,8 @@ Serial and parallel (OpenMP, MPI, MPI+OpenMP) implementations are provided.
 2. Run `make` to compile all implementations.
 
 ## Usage
+Run `make test` to easily test all 4 implementations. This will produce .ppm output files and print the execution time per implementation.
+
 Run `make benchmark` to perform multiple runs of the program under different arguments. This uses the automate_benchmarking.sh script.
 You can also invoke each individual implementation as follows (example using 128x128 grid size and 8 threads where applicable):
 - Serial: ./serial -s 128 128
