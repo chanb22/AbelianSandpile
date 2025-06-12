@@ -1,7 +1,6 @@
 *.o
 *.out
 *.ppm
-*.csv
 .vscode/
 serial
 omp
