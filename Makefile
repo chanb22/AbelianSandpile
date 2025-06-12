@@ -19,5 +19,11 @@ hybrid: src/hybrid.c
 benchmark: all
 	./automate_benchmarking.sh
 
+test: all
+	./serial -s 64 64
+	./omp -s 64 64 -t 2
+	mpirun -np 2 ./mpi -s 64 64
+	mpirun -np 2 ./hybrid -s 64 64 -t 2
+
 clean:
 	rm -f serial omp mpi hybrid *.o *.out *.ppm *.csv
