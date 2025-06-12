@@ -4,17 +4,17 @@
 
 all: serial omp mpi hybrid
 
-serial: serial.c
-	gcc -O2 serial.c -o serial
+serial: src/serial.c
+	gcc -O2 src/serial.c -o serial
 
-omp: omp.c
-	gcc -O2 -fopenmp omp.c -o omp
+omp: src/omp.c
+	gcc -O2 -fopenmp src/omp.c -o omp
 
-mpi: mpi.c
-	mpicc -O2 mpi.c -o mpi
+mpi: src/mpi.c
+	mpicc -O2 src/mpi.c -o mpi
 
-hybrid: hybrid.c
-	mpicc -O2 -fopenmp hybrid.c -o hybrid
+hybrid: src/hybrid.c
+	mpicc -O2 -fopenmp src/hybrid.c -o hybrid
 
 benchmark: all
 	./automate_benchmarking.sh

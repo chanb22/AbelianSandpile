@@ -4,17 +4,17 @@
 
 all: serial omp mpi hybrid
 
-serial: serial.c
-	icc -std=c99 -O2 serial.c -o serial
+serial: src/serial.c
+	icc -std=c99 -O2 src/serial.c -o serial
 
-omp: omp.c
-	icc -std=c99 -O2 -fopenmp omp.c -o omp
+omp: src/omp.c
+	icc -std=c99 -O2 -fopenmp src/omp.c -o omp
 
-mpi: mpi.c
-	mpicc -std=c99 -O2 mpi.c -o mpi
+mpi: src/mpi.c
+	mpicc -std=c99 -O2 src/mpi.c -o mpi
 
-hybrid: hybrid.c
-	mpicc -std=c99 -O2 -fopenmp hybrid.c -o hybrid
+hybrid: src/hybrid.c
+	mpicc -std=c99 -O2 -fopenmp src/hybrid.c -o hybrid
 
 clean:
 	rm -f serial omp mpi hybrid *.o *.out *.ppm *.csv
