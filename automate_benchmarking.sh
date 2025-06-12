@@ -1,8 +1,8 @@
 #!/bin/bash
 
-num_iter=10
-sizes=(32 64 128 256)
-threads=(1 2 4 8 16)
+num_iter=3
+sizes=(32 64 128)
+threads=(1 2 4 8)
 processes=(1 2 4)
 
 serial_file="serial.csv"
@@ -27,7 +27,7 @@ for size in "${sizes[@]}"; do
         echo "Exp #""$i"": serial""_$size""_$size"
     done
     # Remove last comma from end of line
-    sed -i '' -e '$ s/,$//' "$size_serial_file"
+    sed -i '' -e '$ s/,$//' "$size_serial_file" >/dev/null 2>&1
     # Print completion
     echo "---"
 
@@ -47,7 +47,7 @@ for size in "${sizes[@]}"; do
             echo "Exp #""$i"": omp""_$size""_$size""_$thread""_thread(s)"
         done
         # Remove last comma from end of line
-        sed -i '' -e '$ s/,$//' "$size_omp_file"
+        sed -i '' -e '$ s/,$//' "$size_omp_file" >/dev/null 2>&1
         # Add new line
         echo "" >> "$size_omp_file"
         # Print completion
@@ -72,7 +72,7 @@ for size in "${sizes[@]}"; do
             echo "Exp #""$i"": mpi""_$size""_$size""_$process""_process(es)"
         done
         # Remove last comma from end of line
-        sed -i '' -e '$ s/,$//' "$size_mpi_file"
+        sed -i '' -e '$ s/,$//' "$size_mpi_file" >/dev/null 2>&1
         # Add new line
         echo "" >> "$size_mpi_file"
         # Print completion
